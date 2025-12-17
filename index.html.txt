@@ -1,0 +1,76 @@
+!DOCTYPE html
+html lang=ru
+head
+meta charset=UTF-8
+titleRocket Gametitle
+script src=httpstelegram.orgjstelegram-web-app.jsscript
+style
+    body {
+        background #0f172a;
+        color white;
+        font-family Arial;
+        text-align center;
+        padding-top 40px;
+    }
+    h1 { font-size 32px; }
+    #multiplier { font-size 48px; margin 20px; }
+    button {
+        font-size 20px;
+        padding 15px 30px;
+        border-radius 12px;
+        border none;
+        cursor pointer;
+    }
+    #start { background #22c55e; }
+    #cashout { background #facc15; display none; }
+style
+head
+
+body
+h1🚀 Rocketh1
+div id=multiplier1.00xdiv
+
+button id=startСТАРТbutton
+button id=cashoutЗАБРАТЬbutton
+
+script
+let tg = window.Telegram.WebApp;
+tg.expand();
+
+let mult = 1.0;
+let crash = Math.random()  4 + 1.5;
+let interval = null;
+
+const multEl = document.getElementById(multiplier);
+const startBtn = document.getElementById(start);
+const cashBtn = document.getElementById(cashout);
+
+startBtn.onclick = () = {
+    mult = 1.0;
+    crash = Math.random()  4 + 1.5;
+    multEl.innerText = 1.00x;
+    startBtn.style.display = none;
+    cashBtn.style.display = inline-block;
+
+    interval = setInterval(() = {
+        mult += Math.random()  0.15;
+        multEl.innerText = mult.toFixed(2) + x;
+
+        if (mult = crash) {
+            clearInterval(interval);
+            multEl.innerText = 💥 CRASH;
+            startBtn.style.display = inline-block;
+            cashBtn.style.display = none;
+        }
+    }, 600);
+};
+
+cashBtn.onclick = () = {
+    clearInterval(interval);
+    multEl.innerText = ✅  + mult.toFixed(2) + x;
+    startBtn.style.display = inline-block;
+    cashBtn.style.display = none;
+};
+script
+body
+html
